@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة أوزان الحديد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1c2733}
+header{background:#16324f;color:#fff;padding:16px 14px 12px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;color:#c8d6e5}
+header .bar{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-block;text-decoration:none;background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+a.btn.dash{background:#fff;color:#16324f}
+.tabs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#fff;border-bottom:1px solid #d5dce3;position:sticky;top:0;z-index:20}
+.tabs button{flex:1;min-width:86px;border:1px solid #c9d4de;background:#eef2f6;color:#16324f;border-radius:8px;padding:10px 4px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tabs button.active{background:#16324f;color:#fff;border-color:#16324f}
+main{max-width:720px;margin:0 auto;padding:12px 10px 30px}
+section.card{background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:16px 14px;margin-bottom:12px;display:none}
+section.card.show{display:block}
+section.card h2{margin:0 0 4px;font-size:18px;color:#16324f}
+section.card .hint{margin:0 0 14px;font-size:12.5px;color:#5b6b7a}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #b9c6d2;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:#1c2733}
+.row{display:flex;gap:8px}
+.row>div{flex:1}
+.row .unit{flex:0 0 92px}
+.result{margin-top:16px;background:#eaf4ec;border:2px solid #2e7d32;border-radius:12px;padding:14px;text-align:center}
+.result .big{font-size:30px;font-weight:bold;color:#1b5e20}
+.result .big small{font-size:16px}
+.result .sub{margin-top:6px;font-size:14px;color:#2c4630;line-height:1.9}
+.result.warn{background:#fff7e0;border-color:#b58900}
+.result.warn .big{color:#7a5b00}
+button.calc{width:100%;margin-top:14px;background:#16324f;color:#fff;border:0;border-radius:8px;padding:12px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit}
+button.ghost{width:100%;margin-top:8px;background:#eef2f6;color:#16324f;border:1px solid #c9d4de;border-radius:8px;padding:9px;font-size:14px;cursor:pointer;font-family:inherit}
+.note{margin-top:12px;font-size:12px;color:#5b6b7a;line-height:1.8}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:90;align-items:flex-start;justify-content:center;padding:20px 10px;overflow-y:auto}
+.overlay.show{display:flex}
+.sheet{background:#fff;border-radius:12px;max-width:680px;width:100%;padding:16px 14px}
+.sheet h3{margin:0 0 10px;font-size:17px;color:#16324f}
+.sheet .close{float:left;background:#c62828;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #d5dce3;padding:6px 4px;text-align:center}
+th{background:#16324f;color:#fff}
+footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+<h1>⚖️ حاسبة أوزان الحديد</h1>
+<p>دقة عالية — كثافة الحديد 7850 كجم/م³ • جداول ASME B36.10M للمواسير • جداول EN للكمر والزوايا</p>
+<div class="bar"><a class="btn dash" href="https://saber1457.github.io/dashboard/">📊 لوحة المتابعة</a></div>
+</header>
+<div class="tabs" id="tabs">
+<button data-tab="plate" class="active">🔲 لوح صاج</button>
+<button data-tab="beam">🏗️ كمر حديد</button>
+<button data-tab="angle">📐 زاوية حديد</button>
+<button data-tab="pipe">🛢️ مواسير</button>
+<button data-tab="elbow">↩️ كيعان</button>
+</div>
+<main>
+
+<section class="card show" id="tab-plate">
+<h2>🔲 وزن لوح الصاج</h2>
+<p class="hint">أدخل الطول والعرض والسمك — الوزن = الطول × العرض × السمك × 7.85</p>
+<div class="row"><div><label>الطول</label><input id="plL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 2"></div><div class="unit"><label>الوحدة</label><select id="plLu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<div class="row"><div><label>العرض</label><input id="plW" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 1"></div><div class="unit"><label>الوحدة</label><select id="plWu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<label>السمك (مم)</label><input id="plT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
+<label>العدد</label><input id="plQ" type="number" min="1" step="1" value="1">
+<button class="calc" onclick="calcPlate()">احسب الوزن</button>
+<div class="result" id="plR"><div class="big">—</div><div class="sub">أدخل المقاسات ثم اضغط «احسب الوزن»</div></div>
+<p class="note">لوح 1م × 1م × 1مم = 7.85 كجم بالضبط. النتيجة بالكجم، وتظهر بالطن عند 1000 كجم فأكثر.</p>
+</section>
+
+<section class="card" id="tab-beam">
+<h2>🏗️ وزن الكمر الحديد</h2>
+<p class="hint">اختر نوع الكمر والمقاس من الجدول القياسي، أو «مقاس خاص» وأدخل الأبعاد.</p>
+<label>نوع الكمر</label>
+<select id="bmType"><option value="IPE">IPE (كمر I أوروبي)</option><option value="UPN">UPN (كمر مجرى / قناة)</option><option value="IPN">IPN (كمر I قديم)</option><option value="HEA">HEA (كمر عريض خفيف)</option><option value="HEB">HEB (كمر عريض ثقيل)</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
+<div id="bmStd">
+<label>المقاس</label><select id="bmSize"></select>
+<div class="sub" id="bmPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+</div>
+<div id="bmCus" style="display:none">
+<label>الارتفاع الكلي h (مم)</label><input id="bmH" type="number" min="0" step="any" inputmode="decimal">
+<label>عرض الفلانشة bf (مم)</label><input id="bmBf" type="number" min="0" step="any" inputmode="decimal">
+<label>سمك الفلانشة tf (مم)</label><input id="bmTf" type="number" min="0" step="any" inputmode="decimal">
+<label>سمك الوِب tw (مم)</label><input id="bmTw" type="number" min="0" step="any" inputmode="decimal">
+</div>
+<label>الطول (متر)</label><input id="bmL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+<label>العدد</label><input id="bmQ" type="number" min="1" step="1" value="1">
+<button class="calc" onclick="calcBeam()">احسب الوزن</button>
+<div class="result" id="bmR"><div class="big">—</div><div class="sub">اختر المقاس والطول ثم اضغط «احسب الوزن»</div></div>
+<button class="ghost" onclick="openSheet('sheetBeam')">📋 جدول الكمر (الأوزان القياسية)</button>
+<p class="note">أوزان المقاسات القياسية من جداول EN 10034 / EN 10279 / DIN 1025. المقاس الخاص يُحسب من مساحة المقطع (فلانشتان + وِب) بدون فيليهات، أي أقل بنحو 1–3% من الوزن الفعلي.</p>
+</section>
+
+<section class="card" id="tab-angle">
+<h2>📐 وزن زاوية الحديد</h2>
+<p class="hint">اختر الزاوية من الجدول القياسي (الوزن من الجدول بالضبط)، أو «مقاس خاص» وأدخل الأضلاع والسمك.</p>
+<label>نوع الزاوية</label>
+<select id="anKind"><option value="EQ">متساوية الأضلاع</option><option value="UNEQ">غير متساوية الأضلاع</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
+<div id="anStd">
+<label>المقاس (مم)</label><select id="anSize"></select>
+<div class="sub" id="anPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+</div>
+<div id="anCus" style="display:none">
+<label>الضلع الأول a (مم)</label><input id="anA" type="number" min="0" step="any" inputmode="decimal">
+<label>الضلع الثاني b (مم)</label><input id="anB" type="number" min="0" step="any" inputmode="decimal">
+<label>السمك t (مم)</label><input id="anT" type="number" min="0" step="any" inputmode="decimal">
+</div>
+<label>الطول (متر)</label><input id="anL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+<label>العدد</label><input id="anQ" type="number" min="1" step="1" value="1">
+<button class="calc" onclick="calcAngle()">احسب الوزن</button>
+<div class="result" id="anR"><div class="big">—</div><div class="sub">اختر المقاس والطول ثم اضغط «احسب الوزن»</div></div>
+<button class="ghost" onclick="openSheet('sheetAngle')">📋 جدول الزوايا (الأوزان القياسية)</button>
+<p class="note">أوزان المقاسات القياسية من جداول EN 10056 (تشمل الفيليهات). المقاس الخاص يُحسب بالمعادلة النظرية (a + b − t) × t × 0.00785، أي أقل بنحو 1–2% من الوزن الفعلي.</p>
+</section>
+
+<section class="card" id="tab-pipe">
+<h2>🛢️ المواسير — الوزن والجدول</h2>
+<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف الوزن والسمك.</p>
+<label>الوضع</label>
+<select id="ppMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك والوزن</option></select>
+<label>المقاس الاسمي NPS (بوصة)</label><select id="ppNps"></select>
+<div class="sub" id="ppOd" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+<div id="ppTWrap"><label>سمك الجدار t (مم)</label><input id="ppT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
+<div id="ppSWrap" style="display:none"><label>الجدول</label><select id="ppSch"></select></div>
+<label>الطول (متر)</label><input id="ppL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+<label>العدد</label><input id="ppQ" type="number" min="1" step="1" value="1">
+<button class="calc" onclick="calcPipe()">احسب</button>
+<div class="result" id="ppR"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط «احسب»</div></div>
+<button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
+<p class="note">القطر الخارجي والسماكات من ASME B36.10M. وزن المتر = (القطر الخارجي − السمك) × السمك × π × 7.85 ÷ 1000. عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
+</section>
+
+<section class="card" id="tab-elbow">
+<h2>↩️ وزن الكيعان</h2>
+<p class="hint">اختر المقاس والجدول ونصف القطر والزاوية — الوزن من هندسة الكوع (ربع طارة) بدقة.</p>
+<label>المقاس الاسمي NPS (بوصة)</label><select id="elNps"></select>
+<label>الجدول</label><select id="elSch"></select>
+<div class="sub" id="elInfo" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+<label>نصف قطر الانحناء</label>
+<select id="elR"><option value="1.5">طويل LR — 1.5D</option><option value="1.0">قصير SR — 1.0D</option></select>
+<label>زاوية الكوع</label>
+<select id="elA"><option value="90">90°</option><option value="45">45°</option><option value="180">180° (راجع)</option></select>
+<label>العدد</label><input id="elQ" type="number" min="1" step="1" value="1">
+<button class="calc" onclick="calcElbow()">احسب الوزن</button>
+<div class="result" id="elR2"><div class="big">—</div><div class="sub">اختر المقاس والجدول ثم اضغط «احسب الوزن»</div></div>
+<p class="note">وزن الكوع = (π ÷ 2) × نصف قطر خط الوسط × مساحة المقطع × الكثافة. كوع 45° = نصف وزن كوع 90°، وكوع 180° = ضعف وزن كوع 90°، والقصير SR = ثلثي وزن الطويل LR لنفس المقاس والجدول.</p>
+</section>
+
+</main>
+
+<div class="overlay" id="sheetPipe"><div class="sheet"><button class="close" onclick="closeSheet('sheetPipe')">✕ إغلاق</button><h3>📋 جدول المواسير — ASME B36.10M</h3><div style="overflow-x:auto"><table id="tblPipe"></table></div><p class="note">الأقطار الخارجية بالمم والسماكات بالمم. STD يساوي جدول 40 حتى 10 بوصة، و XS يساوي جدول 80 حتى 10 بوصة.</p></div></div>
+<div class="overlay" id="sheetBeam"><div class="sheet"><button class="close" onclick="closeSheet('sheetBeam')">✕ إغلاق</button><h3>📋 جدول الكمر — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblBeam"></table></div><p class="note">الأوزان من جداول EN 10034 / EN 10279 / DIN 1025.</p></div></div>
+<div class="overlay" id="sheetAngle"><div class="sheet"><button class="close" onclick="closeSheet('sheetAngle')">✕ إغلاق</button><h3>📋 جدول الزوايا — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblAngle"></table></div><p class="note">الأوزان من جداول EN 10056. الزاوية غير المتساوية تُكتب الضلع الكبير × الضلع الصغير × السمك.</p></div></div>
+
+<footer>كثافة الحديد 7850 كجم/م³ • القيم القياسية من ASME B36.10M و EN 10034 / EN 10279 / EN 10056 / DIN 1025<br>برمجة / صابر حميده</footer>
+
+<script>
+function $(id){return document.getElementById(id)}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function kgLine(kg){if(kg>=1000)return fmt(kg/1000,2)+' <small>طن</small>';return fmt(kg,2)+' <small>كجم</small>'}
+function setRes(id,big,sub,warn){var e=$(id);e.className='result'+(warn?' warn':'');e.querySelector('.big').innerHTML=big;e.querySelector('.sub').innerHTML=sub}
+function need(id,msg){setRes(id,'—',msg,true);return false}
+
+/* ===== Tabs ===== */
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+document.querySelectorAll('main section.card').forEach(function(s){s.classList.remove('show')});$('tab-'+b.dataset.tab).classList.add('show');
+})});
+function openSheet(id){$(id).classList.add('show')}
+function closeSheet(id){$(id).classList.remove('show')}
+document.querySelectorAll('.overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('show')})});
+
+/* ===== Data: density 7850 kg/m3 ===== */
+var DENS=7850;
+var PIPES=[
+{n:'1/2',od:21.3,s:{'10':2.11,'30':2.41,'STD':2.77,'40':2.77,'80':3.73,'160':4.78,'XXS':7.47}},
+{n:'3/4',od:26.7,s:{'10':2.11,'30':2.41,'STD':2.87,'40':2.87,'80':3.91,'160':5.56,'XXS':7.82}},
+{n:'1',od:33.4,s:{'10':2.77,'30':2.90,'STD':3.38,'40':3.38,'80':4.55,'160':6.35,'XXS':9.09}},
+{n:'1 1/4',od:42.2,s:{'10':2.77,'30':2.96,'STD':3.56,'40':3.56,'80':4.85,'160':6.35,'XXS':9.70}},
+{n:'1 1/2',od:48.3,s:{'10':2.77,'30':3.02,'STD':3.68,'40':3.68,'80':5.08,'160':7.14,'XXS':10.15}},
+{n:'2',od:60.3,s:{'10':2.77,'30':3.02,'STD':3.91,'40':3.91,'80':5.54,'160':8.74,'XXS':11.07}},
+{n:'2 1/2',od:73.0,s:{'10':3.05,'30':3.38,'STD':5.16,'40':5.16,'80':7.01,'160':9.53,'XXS':14.02}},
+{n:'3',od:88.9,s:{'10':3.05,'30':3.48,'STD':5.49,'40':5.49,'80':7.62,'160':11.13,'XXS':15.24}},
+{n:'3 1/2',od:101.6,s:{'10':3.05,'30':3.58,'STD':5.74,'40':5.74,'80':8.08}},
+{n:'4',od:114.3,s:{'10':3.05,'30':3.81,'STD':6.02,'40':6.02,'80':8.56,'120':11.13,'160':13.49,'XXS':17.12}},
+{n:'5',od:141.3,s:{'10':3.40,'STD':6.55,'40':6.55,'80':9.53,'120':12.70,'160':15.88,'XXS':19.05}},
+{n:'6',od:168.3,s:{'10':3.40,'STD':7.11,'40':7.11,'80':10.97,'120':14.27,'160':18.26,'XXS':21.95}},
+{n:'8',od:219.1,s:{'10':3.76,'20':6.35,'30':7.04,'STD':8.18,'40':8.18,'60':10.31,'80':12.70,'100':15.09,'120':18.26,'140':20.62,'160':23.01,'XXS':22.23}},
+{n:'10',od:273.0,s:{'10':4.19,'20':6.35,'30':7.80,'STD':9.27,'40':9.27,'60':12.70,'80':15.09,'100':18.26,'120':21.44,'140':25.40,'160':28.58,'XXS':25.40}},
+{n:'12',od:323.8,s:{'10':4.57,'20':6.35,'30':8.38,'STD':9.53,'40':10.31,'XS':12.70,'60':14.27,'80':17.48,'100':21.44,'120':25.40,'140':28.58,'160':33.32,'XXS':25.40}},
+{n:'14',od:355.6,s:{'10':4.78,'20':6.35,'30':7.92,'STD':9.53,'40':11.13,'XS':12.70,'60':15.09,'80':19.05,'100':23.83,'120':27.79,'140':31.75,'160':35.71}},
+{n:'16',od:406.4,s:{'10':4.78,'20':6.35,'30':7.92,'STD':9.53,'40':12.70,'XS':12.70,'60':16.66,'80':21.44,'100':26.19,'120':30.96,'140':36.53,'160':40.49}},
+{n:'18',od:457.2,s:{'10':4.78,'20':6.35,'30':7.92,'STD':9.53,'40':14.27,'XS':12.70,'60':19.05,'80':23.83,'100':29.36,'120':34.93,'140':39.67,'160':45.24}},
+{n:'20',od:508.0,s:{'10':5.54,'20':6.35,'30':9.53,'STD':9.53,'40':15.09,'XS':12.70,'60':20.62,'80':26.19,'100':32.54,'120':38.10,'140':44.45,'160':50.01}},
+{n:'24',od:609.6,s:{'10':6.35,'20':6.35,'30':9.53,'STD':9.53,'40':17.48,'XS':12.70,'60':24.61,'80':30.96,'100':38.89,'120':46.02,'140':52.32,'160':59.54}}
+];
+var SCH_ORDER=['10','20','30','STD','40','60','80','100','120','140','160','XS','XXS'];
+function schName(k){return k==='STD'?'STD':(k==='XS'?'XS':(k==='XXS'?'XXS':'جدول '+k))}
+function pipeWpm(od,t){return Math.PI*(od-t)*t*DENS/1000000}
+
+var BEAMS={
+IPE:{'80':6.00,'100':8.10,'120':10.40,'140':12.90,'160':15.80,'180':18.80,'200':22.40,'220':26.20,'240':30.70,'270':36.10,'300':42.20,'330':49.10,'360':57.10,'400':66.30,'450':77.60,'500':90.70,'550':106.0,'600':122.0},
+UPN:{'80':8.64,'100':10.60,'120':13.40,'140':16.00,'160':18.80,'180':22.00,'200':25.30,'220':29.40,'240':33.20,'260':37.90,'280':41.80,'300':46.20,'320':59.50,'350':60.60,'380':63.10,'400':71.80},
+IPN:{'80':5.94,'100':8.34,'120':11.10,'140':14.30,'160':17.90,'180':21.90,'200':26.20,'220':31.10,'240':36.20,'260':41.90,'280':47.90,'300':54.20,'320':61.00,'340':68.00,'360':76.10,'380':84.00,'400':92.40,'450':115.0,'500':141.0,'550':166.0,'600':199.0},
+HEA:{'100':16.70,'120':19.90,'140':24.70,'160':30.40,'180':35.50,'200':42.30,'220':50.50,'240':60.30,'260':68.20,'280':76.40,'300':88.30,'320':97.60,'340':105.0,'360':112.0,'400':125.0,'450':140.0,'500':155.0,'550':166.0,'600':178.0},
+HEB:{'100':20.40,'120':26.70,'140':33.70,'160':42.60,'180':51.20,'200':61.30,'220':71.50,'240':83.20,'260':93.00,'280':103.0,'300':117.0,'320':127.0,'340':134.0,'360':142.0,'400':155.0,'450':171.0,'500':187.0,'550':199.0,'600':212.0}
+};
+var ANG_EQ={'20×20×3':0.88,'25×25×3':1.12,'25×25×4':1.46,'30×30×3':1.36,'30×30×4':1.78,'30×30×5':2.18,'35×35×4':2.09,'40×40×3':1.84,'40×40×4':2.42,'40×40×5':2.97,'45×45×4':2.74,'45×45×5':3.38,'50×50×4':3.06,'50×50×5':3.77,'50×50×6':4.47,'55×55×6':4.95,'60×60×5':4.57,'60×60×6':5.42,'60×60×8':7.09,'65×65×6':5.91,'65×65×7':6.83,'65×65×8':7.73,'70×70×6':6.38,'70×70×7':7.38,'70×70×8':8.36,'75×75×6':6.85,'75×75×7':7.93,'75×75×8':9.03,'75×75×10':11.10,'80×80×6':7.34,'80×80×8':9.63,'80×80×10':11.90,'80×80×12':14.10,'90×90×7':9.61,'90×90×8':10.90,'90×90×9':12.20,'90×90×10':13.40,'100×100×8':12.20,'100×100×10':15.00,'100×100×12':17.80,'100×100×15':21.90,'110×110×10':16.60,'110×110×12':19.70,'120×120×10':18.20,'120×120×12':21.80,'120×120×15':26.90,'130×130×12':23.70,'140×140×13':27.60,'150×150×12':27.30,'150×150×15':33.80,'150×150×18':40.00,'160×160×15':36.20,'180×180×16':43.90,'180×180×18':48.90,'200×200×16':48.50,'200×200×18':54.30,'200×200×20':59.90,'200×200×24':71.10};
+var ANG_UNEQ={'30×20×3':1.12,'30×20×4':1.46,'40×25×4':1.93,'40×30×4':2.11,'45×30×4':2.26,'50×30×4':2.42,'50×30×5':2.97,'50×40×5':3.38,'60×30×5':3.38,'60×40×5':3.77,'60×40×6':4.47,'65×50×5':4.35,'65×50×6':5.16,'65×50×8':6.75,'70×50×6':5.42,'70×50×7':6.26,'75×50×6':5.69,'75×50×8':7.44,'80×60×6':6.38,'80×60×7':7.38,'80×60×8':8.36,'90×60×6':7.17,'90×60×8':9.42,'100×50×6':6.85,'100×50×8':9.03,'100×50×10':11.10,'100×65×7':8.77,'100×65×8':9.94,'100×65×10':12.30,'100×75×8':10.60,'100×75×10':13.10,'120×80×8':12.20,'120×80×10':15.00,'120×80×12':17.80,'125×75×8':12.20,'125×75×10':15.10,'150×75×9':15.40,'150×75×10':17.00,'150×75×12':20.20,'150×90×10':18.20,'150×90×12':21.60,'150×100×10':19.00,'150×100×12':22.60,'200×100×10':22.90,'200×100×12':27.30,'200×100×15':33.60,'200×150×12':32.00,'200×150×15':39.50};
+
+/* ===== Plate ===== */
+function calcPlate(){
+var L=num('plL'),W=num('plW'),T=num('plT'),Q=num('plQ')||1;
+if(!(L>0)||!(W>0)||!(T>0))return need('plR','أدخل الطول والعرض والسمك بأرقام أكبر من صفر');
+if($('plLu').value==='mm')L/=1000; if($('plWu').value==='mm')W/=1000;
+var per=L*W*T*DENS/1000, tot=per*Q;
+setRes('plR',kgLine(tot),'وزن اللوح الواحد: '+fmt(per,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':'')+'<br>وزن المتر المربع: '+fmt(T*DENS/1000,2)+' كجم/م² • المساحة: '+fmt(L*W,3)+' م²');
+}
+
+/* ===== Beam ===== */
+function fillBeamSizes(){
+var t=$('bmType').value, sel=$('bmSize'); sel.innerHTML='';
+if(t==='CUSTOM'){$('bmStd').style.display='none';$('bmCus').style.display='block';return}
+$('bmStd').style.display='block';$('bmCus').style.display='none';
+Object.keys(BEAMS[t]).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=t+' '+k+' — '+fmt(BEAMS[t][k],2)+' كجم/م';sel.appendChild(o)});
+updBeamPerM();
+}
+function updBeamPerM(){var t=$('bmType').value;if(t==='CUSTOM')return;$('bmPerM').textContent='وزن المتر: '+fmt(BEAMS[t][$('bmSize').value],2)+' كجم/م (من الجدول القياسي)';}
+$('bmType').addEventListener('change',fillBeamSizes);
+$('bmSize').addEventListener('change',updBeamPerM);
+function calcBeam(){
+var L=num('bmL'),Q=num('bmQ')||1,t=$('bmType').value;
+if(!(L>0))return need('bmR','أدخل الطول بالمتر');
+var wpm, label;
+if(t==='CUSTOM'){
+var h=num('bmH'),bf=num('bmBf'),tf=num('bmTf'),tw=num('bmTw');
+if(!(h>0)||!(bf>0)||!(tf>0)||!(tw>0))return need('bmR','أدخل أبعاد المقاس الخاص كلها (h و bf و tf و tw)');
+if(2*tf>=h)return need('bmR','سمك الفلانشة كبير بالنسبة للارتفاع — راجع الأبعاد');
+var area=2*bf*tf+(h-2*tf)*tw; wpm=area*DENS/1000000;
+label='مقاس خاص '+h+'×'+bf+' — مساحة المقطع '+fmt(area,1)+' مم²';
+}else{wpm=BEAMS[t][$('bmSize').value];label=t+' '+$('bmSize').value;}
+var tot=wpm*L*Q;
+setRes('bmR',kgLine(tot),label+' • وزن المتر: '+fmt(wpm,3)+' كجم/م<br>وزن القطعة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+}
+
+/* ===== Angle ===== */
+function fillAngleSizes(){
+var k=$('anKind').value, sel=$('anSize'); sel.innerHTML='';
+if(k==='CUSTOM'){$('anStd').style.display='none';$('anCus').style.display='block';return}
+$('anStd').style.display='block';$('anCus').style.display='none';
+var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;
+Object.keys(tbl).forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=key.replace(/×/g,'×')+' — '+fmt(tbl[key],2)+' كجم/م';sel.appendChild(o)});
+updAnglePerM();
+}
+function updAnglePerM(){var k=$('anKind').value;if(k==='CUSTOM')return;var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;$('anPerM').textContent='وزن المتر: '+fmt(tbl[$('anSize').value],2)+' كجم/م (من الجدول القياسي)';}
+$('anKind').addEventListener('change',fillAngleSizes);
+$('anSize').addEventListener('change',updAnglePerM);
+function calcAngle(){
+var L=num('anL'),Q=num('anQ')||1,k=$('anKind').value;
+if(!(L>0))return need('anR','أدخل الطول بالمتر');
+var wpm,label;
+if(k==='CUSTOM'){
+var a=num('anA'),b=num('anB'),t=num('anT');
+if(!(a>0)||!(b>0)||!(t>0))return need('anR','أدخل الضلعين والسمك');
+if(t>=Math.min(a,b))return need('anR','السمك يجب أن يكون أصغر من الضلع');
+wpm=(a+b-t)*t*DENS/1000000; label='مقاس خاص '+a+'×'+b+'×'+t+' — معادلة نظرية (بدون فيليهات)';
+}else{var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;wpm=tbl[$('anSize').value];label='زاوية '+$('anSize').value+' مم';}
+var tot=wpm*L*Q;
+setRes('anR',kgLine(tot),label+' • وزن المتر: '+fmt(wpm,3)+' كجم/م<br>وزن القطعة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+}
+
+/* ===== Pipe ===== */
+function fillNps(sel){sel.innerHTML='';PIPES.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.n+' بوصة — قطر خارجي '+fmt(p.od,1)+' مم';sel.appendChild(o)})}
+function curPipe(){return PIPES[parseInt($('ppNps').value,10)]}
+function updPipeOd(){var p=curPipe();$('ppOd').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم';fillPipeSch()}
+function fillPipeSch(){
+var p=curPipe(), sel=$('ppSch'); sel.innerHTML='';
+SCH_ORDER.forEach(function(k){if(p.s[k]!==undefined){var o=document.createElement('option');o.value=k;o.textContent=schName(k)+' — سمك '+fmt(p.s[k],2)+' مم';sel.appendChild(o)}});
+}
+$('ppMode').addEventListener('change',function(){
+var m=$('ppMode').value;$('ppTWrap').style.display=m==='T2S'?'block':'none';$('ppSWrap').style.display=m==='S2T'?'block':'none';
+});
+$('ppNps').addEventListener('change',updPipeOd);
+function findSchedule(p,t){
+var exact=[];Object.keys(p.s).forEach(function(k){if(Math.abs(p.s[k]-t)<=0.06)exact.push(k)});
+if(exact.length)return{exact:exact};
+var arr=Object.keys(p.s).map(function(k){return{k:k,t:p.s[k]}}).sort(function(a,b){return a.t-b.t});
+var lo=null,hi=null;arr.forEach(function(e){if(e.t<t)lo=e;if(e.t>t&&!hi)hi=e});
+return{exact:[],lo:lo,hi:hi};
+}
+function calcPipe(){
+var p=curPipe(),L=num('ppL'),Q=num('ppQ')||1,m=$('ppMode').value;
+if(!(L>0))return need('ppR','أدخل الطول بالمتر');
+var t,schTxt,extra='';
+if(m==='T2S'){
+t=num('ppT');if(!(t>0))return need('ppR','أدخل سمك الجدار بالمم');
+if(t>=p.od/2)return need('ppR','السمك يجب أن يكون أقل من نصف القطر الخارجي');
+var f=findSchedule(p,t);
+if(f.exact.length){schTxt=f.exact.map(schName).join(' / ')}
+else{
+var lo=f.lo?schName(f.lo.k)+' ('+fmt(f.lo.t,2)+' مم)':'—';
+var hi=f.hi?schName(f.hi.k)+' ('+fmt(f.hi.t,2)+' مم)':'—';
+var near=(!f.lo)?f.hi:(!f.hi)?f.lo:((t-f.lo.t)<=(f.hi.t-t)?f.lo:f.hi);
+schTxt='لا يطابق جدولًا قياسيًا — الأقرب: '+schName(near.k)+' ('+fmt(near.t,2)+' مم، فرق '+fmt(Math.abs(near.t-t),2)+' مم)';
+extra='<br>السمك يقع بين '+lo+' و '+hi;
+}
+}else{
+var k=$('ppSch').value;t=p.s[k];schTxt=schName(k);
+}
+var wpm=pipeWpm(p.od,t), tot=wpm*L*Q, id=p.od-2*t;
+setRes('ppR',kgLine(tot),'المقاس: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(t,2)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>القطر الداخلي: '+fmt(id,2)+' مم • وزن المتر: '+fmt(wpm,3)+' كجم/م • وزن الماسورة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+}
+
+/* ===== Elbow ===== */
+function fillElbowSch(){
+var p=PIPES[parseInt($('elNps').value,10)], sel=$('elSch'); sel.innerHTML='';
+SCH_ORDER.forEach(function(k){if(p.s[k]!==undefined){var o=document.createElement('option');o.value=k;o.textContent=schName(k)+' — سمك '+fmt(p.s[k],2)+' مم';sel.appendChild(o)}});
+updElbowInfo();
+}
+function updElbowInfo(){var p=PIPES[parseInt($('elNps').value,10)];$('elInfo').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(p.s[$('elSch').value],2)+' مم';}
+$('elNps').addEventListener('change',fillElbowSch);
+$('elSch').addEventListener('change',updElbowInfo);
+function calcElbow(){
+var p=PIPES[parseInt($('elNps').value,10)],k=$('elSch').value,t=p.s[k],Q=num('elQ')||1;
+var mult=parseFloat($('elR').value), ang=parseFloat($('elA').value);
+var R=mult*p.od, wpm=pipeWpm(p.od,t), arc=(ang/360)*2*Math.PI*R/1000, per=wpm*arc, tot=per*Q;
+setRes('elR2',kgLine(tot),'كوع '+p.n+' بوصة '+schName(k)+' • '+($('elR').value==='1.5'?'طويل LR':'قصير SR')+' • زاوية '+ang+'°<br>القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(t,2)+' مم • نصف قطر خط الوسط: '+fmt(R,1)+' مم<br>وزن الكوع الواحد: '+fmt(per,3)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+}
+
+/* ===== Reference tables ===== */
+(function(){
+var h='<tr><th>NPS</th><th>القطر الخارجي (مم)</th>';
+SCH_ORDER.forEach(function(k){h+='<th>'+(k==='STD'?'STD':(k==='XS'?'XS':(k==='XXS'?'XXS':k)))+'</th>'});
+h+='</tr>';
+PIPES.forEach(function(p){h+='<tr><td><b>'+p.n+'"</b></td><td>'+fmt(p.od,1)+'</td>';SCH_ORDER.forEach(function(k){h+='<td>'+(p.s[k]!==undefined?fmt(p.s[k],2):'—')+'</td>'});h+='</tr>'});
+$('tblPipe').innerHTML=h;
+var b='<tr><th>النوع</th><th>المقاس</th><th>كجم/م</th></tr>';
+Object.keys(BEAMS).forEach(function(t){Object.keys(BEAMS[t]).forEach(function(k){b+='<tr><td>'+t+'</td><td>'+k+'</td><td>'+fmt(BEAMS[t][k],2)+'</td></tr>'})});
+$('tblBeam').innerHTML=b;
+var a='<tr><th>الزاوية</th><th>كجم/م</th><th>الزاوية</th><th>كجم/م</th></tr>';
+var eq=Object.keys(ANG_EQ), un=Object.keys(ANG_UNEQ), n=Math.max(eq.length,un.length);
+for(var i=0;i<n;i++){a+='<tr><td>'+(eq[i]||'—')+'</td><td>'+(eq[i]?fmt(ANG_EQ[eq[i]],2):'—')+'</td><td>'+(un[i]||'—')+'</td><td>'+(un[i]?fmt(ANG_UNEQ[un[i]],2):'—')+'</td></tr>'}
+$('tblAngle').innerHTML=a;
+})();
+
+/* ===== Init ===== */
+fillBeamSizes();fillAngleSizes();fillNps($('ppNps'));fillNps($('elNps'));updPipeOd();fillElbowSch();
+</script>
+</body>
+</html>
