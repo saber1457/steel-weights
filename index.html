@@ -51,6 +51,16 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;background:#16324f;color:#fff;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px">
+<div style="width:100%;max-width:360px;text-align:center">
+<div style="font-size:20px;font-weight:bold">🔐 حاسبة أوزان الحديد</div>
+<div style="margin:8px 0 16px;color:#c8d6e5;font-size:14px">أدخل كود الدخول لفتح التطبيق</div>
+<input id="gateCode" type="text" dir="ltr" placeholder="الكود" style="text-align:center;font-size:18px">
+<button class="calc" onclick="gateEnter()" style="background:#2e7d32">دخول</button>
+<div id="gateMsg" style="margin-top:10px;font-size:14px;min-height:20px;color:#ffd54f">جاري التحقق...</div>
+<button onclick="openAdmin()" style="background:none;border:0;color:#c8d6e5;font-size:13px;cursor:pointer;font-family:inherit;margin-top:14px">⚙️ إدارة الأكواد</button>
+</div>
+</div>
 <header>
 <div class="topbar"><div class="co"><b>شركة الدلتا للسكر</b></div><div class="ws">ورشة أعمال الصاج</div></div>
 <h1>⚖️ حاسبة أوزان الحديد</h1>
@@ -148,7 +158,28 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <div class="overlay" id="sheetBeam"><div class="sheet"><button class="close" onclick="closeSheet('sheetBeam')">✕ إغلاق</button><h3>📋 جدول الكمر — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblBeam"></table></div></div></div>
 <div class="overlay" id="sheetAngle"><div class="sheet"><button class="close" onclick="closeSheet('sheetAngle')">✕ إغلاق</button><h3>📋 جدول الزوايا — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblAngle"></table></div></div></div>
 
-<footer>برمجة / صابر حميده</footer>
+<div class="overlay" id="adminPanel" style="z-index:300"><div class="sheet"><button class="close" onclick="closeSheet('adminPanel')">✕ إغلاق</button><h3>⚙️ إدارة أكواد الدخول</h3>
+<div id="adminLogin">
+<label>كود الإدارة (PIN)</label>
+<input id="adminPin" type="password" dir="ltr" inputmode="numeric" placeholder="••••">
+<button class="calc" onclick="adminLogin()">دخول الإدارة</button>
+<div id="adminMsg" style="margin-top:8px;font-size:14px;color:#b3261e"></div>
+</div>
+<div id="adminBody" style="display:none">
+<button class="calc" id="masterBtn" onclick="toggleMaster()"></button>
+<div id="masterNote" style="font-size:13px;color:#555;margin-top:6px"></div>
+<label>إضافة كود جديد</label>
+<div class="row"><div><input id="newCode" type="text" dir="ltr" placeholder="الكود"></div><div><input id="newName" type="text" placeholder="اسم الشخص"></div></div>
+<button class="calc" onclick="addCode()">➕ إضافة الكود</button>
+<div id="codesList" style="margin-top:12px"></div>
+<label>تغيير كود الإدارة (PIN)</label>
+<input id="newPin" type="password" dir="ltr" inputmode="numeric" placeholder="كود جديد (4 أرقام على الأقل)">
+<button class="calc" onclick="changePin()">تغيير كود الإدارة</button>
+<div id="adminMsg2" style="margin-top:8px;font-size:14px"></div>
+</div>
+</div></div>
+
+<footer>برمجة / صابر حميده • <button onclick="openAdmin()" style="background:none;border:0;color:#7a8a99;font-size:12px;cursor:pointer;font-family:inherit">⚙️ إدارة الأكواد</button></footer>
 
 <script>
 function $(id){return document.getElementById(id)}
@@ -386,8 +417,93 @@ for(var i=0;i<n;i++){a+='<tr><td>'+(eq[i]||'—')+'</td><td>'+(eq[i]?fmt(ANG_EQ[
 $('tblAngle').innerHTML=a;
 })();
 
+/* ===== Access codes gate + admin panel ===== */
+var SB_URL='https://wkrasfnkozbqnhkosngd.supabase.co';
+var SB_KEY='sb_publishable_Vla_hMPIlRl46MNPSrhdgA_ouae6ycI';
+var FN_URL=SB_URL+'/functions/v1/steel-access';
+var adminPin='';
+async function fnCall(body,timeoutMs){
+  var c=null;
+  try{c=new AbortController()}catch(e){}
+  var t=setTimeout(function(){try{c.abort()}catch(e){}},timeoutMs||45000);
+  try{
+    var r=await fetch(FN_URL,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:c?c.signal:undefined});
+    clearTimeout(t);return await r.json();
+  }catch(e){clearTimeout(t);return {ok:false,error:'net'}}
+}
+function showGate(){$('gate').style.display='flex'}
+function hideGate(){$('gate').style.display='none'}
+async function gateEnter(){
+  var code=$('gateCode').value.trim().toUpperCase();
+  if(!code){$('gateMsg').textContent='اكتب الكود أولًا';return}
+  $('gateMsg').textContent='جاري التحقق...';
+  var r=await fnCall({action:'verify',code:code});
+  if(r.ok){try{localStorage.setItem('steelUnlock',JSON.stringify({code:code,name:r.name||''}))}catch(e){}hideGate();}
+  else $('gateMsg').textContent=r.error==='net'?'لا يوجد اتصال — تأكد من الإنترنت وحاول مجددًا':'الكود غير صحيح أو موقوف';
+}
+async function initGate(){
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('steelUnlock')||'null')}catch(e){}
+  var r=await fnCall({action:'status'});
+  if(r.error==='net'){
+    var cached=null;try{cached=JSON.parse(localStorage.getItem('steelGateCache')||'null')}catch(e){}
+    if(cached&&cached.codes_required===false){hideGate();return}
+    if(saved){hideGate();return}
+    showGate();$('gateMsg').textContent='لا يوجد اتصال — أدخل الكود وسيتم التحقق عند عودة الإنترنت';return;
+  }
+  try{localStorage.setItem('steelGateCache',JSON.stringify({codes_required:!!r.codes_required}))}catch(e){}
+  if(!r.codes_required){hideGate();return}
+  if(saved){
+    var v=await fnCall({action:'verify',code:saved.code});
+    if(v.ok){hideGate();return}
+    try{localStorage.removeItem('steelUnlock')}catch(e){}
+  }
+  showGate();$('gateMsg').textContent='';
+}
+$('gateCode').addEventListener('keydown',function(e){if(e.key==='Enter')gateEnter()});
+function openAdmin(){openSheet('adminPanel')}
+$('adminPin').addEventListener('keydown',function(e){if(e.key==='Enter')adminLogin()});
+async function adminLogin(){
+  var pin=$('adminPin').value.trim();
+  $('adminMsg').textContent='جاري التحقق...';
+  var r=await fnCall({action:'admin-login',pin:pin});
+  if(r.ok){adminPin=pin;$('adminMsg').textContent='';$('adminLogin').style.display='none';$('adminBody').style.display='block';loadCodes();}
+  else $('adminMsg').textContent='كود الإدارة غير صحيح';
+}
+async function loadCodes(){
+  var r=await fnCall({action:'list',pin:adminPin});
+  if(!r.ok){$('adminMsg2').textContent='تعذر تحميل الأكواد — تأكد من الإنترنت';return}
+  $('masterBtn').textContent=r.codes_required?'🔴 إيقاف الأكواد (فتح التطبيق للجميع)':'🟢 تفعيل الأكواد (الدخول بالكود)';
+  $('masterNote').textContent=r.codes_required?'الأكواد مفعّلة حاليًا: التطبيق لا يفتح إلا بكود.':'الأكواد متوقفة حاليًا: التطبيق يفتح للجميع بدون كود.';
+  var h='';
+  r.codes.forEach(function(c){
+    h+='<div style="display:flex;gap:8px;align-items:center;border:1px solid #d5dce3;border-radius:8px;padding:8px;margin-bottom:6px"><div style="flex:1;text-align:right"><b>'+c.code+'</b> — '+(c.person_name||'بدون اسم')+'<br><span style="font-size:12px;color:'+(c.active?'#2e7d32':'#b3261e')+'">'+(c.active?'مفعّل':'موقوف')+'</span></div><button onclick="toggleCode('+c.id+','+(!c.active)+')" style="background:#16324f;color:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font-family:inherit">'+(c.active?'إيقاف':'تفعيل')+'</button><button onclick="delCode('+c.id+')" style="background:#c62828;color:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;font-family:inherit">حذف</button></div>';
+  });
+  $('codesList').innerHTML=h||'لا توجد أكواد بعد';
+}
+async function toggleMaster(){
+  var r=await fnCall({action:'list',pin:adminPin});
+  if(!r.ok)return;
+  var s=await fnCall({action:'set-required',pin:adminPin,required:!r.codes_required});
+  if(s.ok)loadCodes();
+}
+async function toggleCode(id,active){var r=await fnCall({action:'toggle',pin:adminPin,id:id,active:active});if(r.ok)loadCodes();}
+async function delCode(id){var r=await fnCall({action:'delete',pin:adminPin,id:id});if(r.ok)loadCodes();}
+async function addCode(){
+  var code=$('newCode').value.trim().toUpperCase(),name=$('newName').value.trim();
+  if(!code){$('adminMsg2').textContent='اكتب الكود أولًا';return}
+  var r=await fnCall({action:'add',pin:adminPin,code:code,name:name});
+  if(r.ok){$('newCode').value='';$('newName').value='';$('adminMsg2').textContent='تمت إضافة الكود';loadCodes();}
+  else $('adminMsg2').textContent='تعذر الإضافة — الكود موجود بالفعل؟';
+}
+async function changePin(){
+  var np=$('newPin').value.trim();
+  var r=await fnCall({action:'set-pin',pin:adminPin,newPin:np});
+  if(r.ok){adminPin=np;$('newPin').value='';$('adminMsg2').textContent='تم تغيير كود الإدارة';}
+  else $('adminMsg2').textContent='الكود الجديد قصير — 4 أرقام على الأقل';
+}
+
 /* ===== Init ===== */
-fillBeamSizes();fillAngleSizes();fillNps($('ppNps'));fillNps($('elNps'));updPipeOd();fillElbowSch();
+fillBeamSizes();fillAngleSizes();fillNps($('ppNps'));fillNps($('elNps'));updPipeOd();fillElbowSch();initGate();
 </script>
 </body>
 </html>
