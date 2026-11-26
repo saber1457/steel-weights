@@ -467,7 +467,7 @@ async function adminLogin(){
   $('adminMsg').textContent='جاري التحقق...';
   var r=await fnCall({action:'admin-login',pin:pin});
   if(r.ok){adminPin=pin;$('adminMsg').textContent='';$('adminLogin').style.display='none';$('adminBody').style.display='block';loadCodes();}
-  else $('adminMsg').textContent='كود الإدارة غير صحيح';
+  else $('adminMsg').textContent=r.error==='net'?'لا يوجد اتصال — تأكد من الإنترنت وحاول مجددًا':'كود الإدارة غير صحيح';
 }
 async function loadCodes(){
   var r=await fnCall({action:'list',pin:adminPin});
