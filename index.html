@@ -67,10 +67,10 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 
 <section class="card show" id="tab-plate">
 <h2>🔲 وزن لوح الصاج</h2>
-<div class="row"><div><label>الطول</label><input id="plL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 2"></div><div class="unit"><label>الوحدة</label><select id="plLu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
-<div class="row"><div><label>العرض</label><input id="plW" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 1"></div><div class="unit"><label>الوحدة</label><select id="plWu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
-<label>السمك (مم)</label><input id="plT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
-<label>العدد</label><input id="plQ" type="number" min="1" step="1" value="1">
+<div class="row"><div><label>الطول</label><input id="plL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 2"></div><div class="unit"><label>الوحدة</label><select id="plLu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<div class="row"><div><label>العرض</label><input id="plW" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 1"></div><div class="unit"><label>الوحدة</label><select id="plWu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<label>السمك (مم)</label><input id="plT" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
+<label>العدد</label><input id="plQ" type="text" dir="ltr" min="1" step="1" value="1">
 <button class="calc" onclick="calcPlate()">احسب الوزن</button>
 <div class="result" id="plR"><div class="big">—</div><div class="sub"></div></div>
 </section>
@@ -84,13 +84,13 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <div class="sub" id="bmPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
 </div>
 <div id="bmCus" style="display:none">
-<label>الارتفاع الكلي h (مم)</label><input id="bmH" type="number" min="0" step="any" inputmode="decimal">
-<label>عرض الفلانشة bf (مم)</label><input id="bmBf" type="number" min="0" step="any" inputmode="decimal">
-<label>سمك الفلانشة tf (مم)</label><input id="bmTf" type="number" min="0" step="any" inputmode="decimal">
-<label>سمك الوِب tw (مم)</label><input id="bmTw" type="number" min="0" step="any" inputmode="decimal">
+<label>الارتفاع الكلي h (مم)</label><input id="bmH" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>عرض الفلانشة bf (مم)</label><input id="bmBf" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>سمك الفلانشة tf (مم)</label><input id="bmTf" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>سمك الوِب tw (مم)</label><input id="bmTw" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
 </div>
-<label>الطول (متر)</label><input id="bmL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
-<label>العدد</label><input id="bmQ" type="number" min="1" step="1" value="1">
+<label>الطول (متر)</label><input id="bmL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+<label>العدد</label><input id="bmQ" type="text" dir="ltr" min="1" step="1" value="1">
 <button class="calc" onclick="calcBeam()">احسب الوزن</button>
 <div class="result" id="bmR"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetBeam')">📋 جدول الكمر (الأوزان القياسية)</button>
@@ -105,12 +105,12 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <div class="sub" id="anPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
 </div>
 <div id="anCus" style="display:none">
-<label>الضلع الأول a (مم)</label><input id="anA" type="number" min="0" step="any" inputmode="decimal">
-<label>الضلع الثاني b (مم)</label><input id="anB" type="number" min="0" step="any" inputmode="decimal">
-<label>السمك t (مم)</label><input id="anT" type="number" min="0" step="any" inputmode="decimal">
+<label>الضلع الأول a (مم)</label><input id="anA" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>الضلع الثاني b (مم)</label><input id="anB" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>السمك t (مم)</label><input id="anT" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
 </div>
-<label>الطول (متر)</label><input id="anL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
-<label>العدد</label><input id="anQ" type="number" min="1" step="1" value="1">
+<label>الطول (متر)</label><input id="anL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+<label>العدد</label><input id="anQ" type="text" dir="ltr" min="1" step="1" value="1">
 <button class="calc" onclick="calcAngle()">احسب الوزن</button>
 <div class="result" id="anR"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetAngle')">📋 جدول الزوايا (الأوزان القياسية)</button>
@@ -122,7 +122,7 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <select id="ppMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="ppNps"></select>
 <div class="sub" id="ppOd" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
-<div id="ppTWrap"><label>سمك الجدار t (مم)</label><input id="ppT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
+<div id="ppTWrap"><label>سمك الجدار t (مم)</label><input id="ppT" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
 <div id="ppSWrap" style="display:none"><label>الجدول</label><select id="ppSch"></select></div>
 <button class="calc" onclick="calcPipe()">اعرف السمك / الجدول</button>
 <div class="result" id="ppR"><div class="big">—</div><div class="sub"></div></div>
@@ -135,7 +135,7 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <select id="elMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="elNps"></select>
 <div class="sub" id="elOd" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
-<div id="elTWrap"><label>سمك الجدار t (مم)</label><input id="elT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
+<div id="elTWrap"><label>سمك الجدار t (مم)</label><input id="elT" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
 <div id="elSWrap" style="display:none"><label>الجدول</label><select id="elSch"></select></div>
 <button class="calc" onclick="calcElbow()">اعرف السمك / الجدول</button>
 <div class="result" id="elR2"><div class="big">—</div><div class="sub"></div></div>
@@ -152,9 +152,11 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 
 <script>
 function $(id){return document.getElementById(id)}
-function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function normStr(s){if(s==null)return '';s=String(s);s=s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});s=s.replace(/[٫,]/g,'.').replace(/[٬\s]/g,'');return s}
+function num(id){var v=normStr($(id).value);if(!/^-?\d*\.?\d+([eE][-+]?\d+)?$/.test(v))return NaN;var n=parseFloat(v);return isFinite(n)?n:NaN}
+function qty(id){var v=normStr($(id).value);if(!/^\d+$/.test(v))return NaN;return parseInt(v,10)}
 function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
-function kgLine(kg){if(kg>=1000)return fmt(kg/1000,2)+' <small>طن</small>';return fmt(kg,2)+' <small>كجم</small>'}
+function kgLine(kg){if(!isFinite(kg))return '—';if(kg>=1000)return fmt(kg/1000,2)+'&nbsp;<small>طن</small>';return fmt(kg,2)+'&nbsp;<small>كجم</small>'}
 function setRes(id,big,sub,warn){var e=$(id);e.className='result'+(warn?' warn':'');e.querySelector('.big').innerHTML=big;e.querySelector('.sub').innerHTML=sub}
 function need(id,msg){setRes(id,'—',msg,true);return false}
 
@@ -166,6 +168,13 @@ document.querySelectorAll('main section.card').forEach(function(s){s.classList.r
 function openSheet(id){$(id).classList.add('show')}
 function closeSheet(id){$(id).classList.remove('show')}
 document.querySelectorAll('.overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('show')})});
+
+/* ===== Clear stale result when any input changes ===== */
+function clearCardResult(card){var r=card.querySelector('.result');if(r){r.className='result';r.querySelector('.big').innerHTML='—';r.querySelector('.sub').innerHTML=''}}
+document.querySelectorAll('main section.card').forEach(function(card){
+card.addEventListener('input',function(){clearCardResult(card)});
+card.addEventListener('change',function(){clearCardResult(card)});
+});
 
 /* ===== Data: density 7850 kg/m3 ===== */
 var DENS=7850;
@@ -206,9 +215,13 @@ var ANG_UNEQ={'30×20×3':1.12,'30×20×4':1.46,'40×25×4':1.93,'40×30×4':2.1
 
 /* ===== Plate ===== */
 function calcPlate(){
-var L=num('plL'),W=num('plW'),T=num('plT'),Q=num('plQ')||1;
+var L=num('plL'),W=num('plW'),T=num('plT'),Q=qty('plQ');
 if(!(L>0)||!(W>0)||!(T>0))return need('plR','أدخل الطول والعرض والسمك بأرقام أكبر من صفر');
 if($('plLu').value==='mm')L/=1000; if($('plWu').value==='mm')W/=1000;
+if(L>100||W>100)return need('plR','الطول والعرض بحد أقصى 100 متر');
+if(T>100)return need('plR','السمك بحد أقصى 100 مم');
+if(!(Q>=1))return need('plR','العدد يجب أن يكون رقمًا صحيحًا 1 على الأقل');
+if(Q>10000)return need('plR','العدد كبير جدًا — الحد الأقصى 10000');
 var per=L*W*T*DENS/1000, tot=per*Q;
 setRes('plR',kgLine(tot),'وزن اللوح الواحد: '+fmt(per,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':'')+'<br>وزن المتر المربع: '+fmt(T*DENS/1000,2)+' كجم/م² • المساحة: '+fmt(L*W,3)+' م²');
 }
@@ -218,23 +231,29 @@ function fillBeamSizes(){
 var t=$('bmType').value, sel=$('bmSize'); sel.innerHTML='';
 if(t==='CUSTOM'){$('bmStd').style.display='none';$('bmCus').style.display='block';return}
 $('bmStd').style.display='block';$('bmCus').style.display='none';
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر المقاس —';sel.appendChild(ph);
 Object.keys(BEAMS[t]).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=t+' '+k+' — '+fmt(BEAMS[t][k],2)+' كجم/م';sel.appendChild(o)});
 updBeamPerM();
 }
-function updBeamPerM(){var t=$('bmType').value;if(t==='CUSTOM')return;$('bmPerM').textContent='وزن المتر: '+fmt(BEAMS[t][$('bmSize').value],2)+' كجم/م (من الجدول القياسي)';}
+function updBeamPerM(){var t=$('bmType').value;if(t==='CUSTOM'||!$('bmSize').value){$('bmPerM').textContent='';return}$('bmPerM').textContent='وزن المتر: '+fmt(BEAMS[t][$('bmSize').value],2)+' كجم/م (من الجدول القياسي)';}
 $('bmType').addEventListener('change',fillBeamSizes);
 $('bmSize').addEventListener('change',updBeamPerM);
 function calcBeam(){
-var L=num('bmL'),Q=num('bmQ')||1,t=$('bmType').value;
+var L=num('bmL'),Q=qty('bmQ'),t=$('bmType').value;
 if(!(L>0))return need('bmR','أدخل الطول بالمتر');
+if(L>100)return need('bmR','الطول بحد أقصى 100 متر');
+if(!(Q>=1))return need('bmR','العدد يجب أن يكون رقمًا صحيحًا 1 على الأقل');
+if(Q>10000)return need('bmR','العدد كبير جدًا — الحد الأقصى 10000');
 var wpm, label;
 if(t==='CUSTOM'){
 var h=num('bmH'),bf=num('bmBf'),tf=num('bmTf'),tw=num('bmTw');
 if(!(h>0)||!(bf>0)||!(tf>0)||!(tw>0))return need('bmR','أدخل أبعاد المقاس الخاص كلها (h و bf و tf و tw)');
+if(h>1000||bf>1000||tf>100||tw>100)return need('bmR','الأبعاد كبيرة جدًا — الحد الأقصى: الارتفاع والعرض 1000 مم، والسمك 100 مم');
 if(2*tf>=h)return need('bmR','سمك الفلانشة كبير بالنسبة للارتفاع — راجع الأبعاد');
+if(tw>=bf)return need('bmR','سمك الوِب كبير بالنسبة لعرض الفلانشة — راجع الأبعاد');
 var area=2*bf*tf+(h-2*tf)*tw; wpm=area*DENS/1000000;
 label='مقاس خاص '+h+'×'+bf+' — مساحة المقطع '+fmt(area,1)+' مم²';
-}else{wpm=BEAMS[t][$('bmSize').value];label=t+' '+$('bmSize').value;}
+}else{if(!$('bmSize').value)return need('bmR','اختر المقاس');wpm=BEAMS[t][$('bmSize').value];label=t+' '+$('bmSize').value;}
 var tot=wpm*L*Q;
 setRes('bmR',kgLine(tot),label+' • وزن المتر: '+fmt(wpm,3)+' كجم/م<br>وزن القطعة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
 }
@@ -245,32 +264,38 @@ var k=$('anKind').value, sel=$('anSize'); sel.innerHTML='';
 if(k==='CUSTOM'){$('anStd').style.display='none';$('anCus').style.display='block';return}
 $('anStd').style.display='block';$('anCus').style.display='none';
 var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر المقاس —';sel.appendChild(ph);
 Object.keys(tbl).forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=key.replace(/×/g,'×')+' — '+fmt(tbl[key],2)+' كجم/م';sel.appendChild(o)});
 updAnglePerM();
 }
-function updAnglePerM(){var k=$('anKind').value;if(k==='CUSTOM')return;var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;$('anPerM').textContent='وزن المتر: '+fmt(tbl[$('anSize').value],2)+' كجم/م (من الجدول القياسي)';}
+function updAnglePerM(){var k=$('anKind').value;if(k==='CUSTOM'||!$('anSize').value){$('anPerM').textContent='';return}var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;$('anPerM').textContent='وزن المتر: '+fmt(tbl[$('anSize').value],2)+' كجم/م (من الجدول القياسي)';}
 $('anKind').addEventListener('change',fillAngleSizes);
 $('anSize').addEventListener('change',updAnglePerM);
 function calcAngle(){
-var L=num('anL'),Q=num('anQ')||1,k=$('anKind').value;
+var L=num('anL'),Q=qty('anQ'),k=$('anKind').value;
 if(!(L>0))return need('anR','أدخل الطول بالمتر');
+if(L>100)return need('anR','الطول بحد أقصى 100 متر');
+if(!(Q>=1))return need('anR','العدد يجب أن يكون رقمًا صحيحًا 1 على الأقل');
+if(Q>10000)return need('anR','العدد كبير جدًا — الحد الأقصى 10000');
 var wpm,label;
 if(k==='CUSTOM'){
 var a=num('anA'),b=num('anB'),t=num('anT');
 if(!(a>0)||!(b>0)||!(t>0))return need('anR','أدخل الضلعين والسمك');
-if(t>=Math.min(a,b))return need('anR','السمك يجب أن يكون أصغر من الضلع');
+if(a>1000||b>1000||t>100)return need('anR','الأبعاد كبيرة جدًا — الحد الأقصى: الضلع 1000 مم، والسمك 100 مم');
+if(t>=Math.min(a,b)/2)return need('anR','السمك كبير جدًا بالنسبة للضلع — راجع الأبعاد');
 wpm=(a+b-t)*t*DENS/1000000; label='مقاس خاص '+a+'×'+b+'×'+t+' — معادلة نظرية (بدون فيليهات)';
-}else{var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;wpm=tbl[$('anSize').value];label='زاوية '+$('anSize').value+' مم';}
+}else{if(!$('anSize').value)return need('anR','اختر المقاس');var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;wpm=tbl[$('anSize').value];label='زاوية '+$('anSize').value+' مم';}
 var tot=wpm*L*Q;
 setRes('anR',kgLine(tot),label+' • وزن المتر: '+fmt(wpm,3)+' كجم/م<br>وزن القطعة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
 }
 
 /* ===== Pipe ===== */
-function fillNps(sel){sel.innerHTML='';PIPES.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.n+' بوصة — قطر خارجي '+fmt(p.od,1)+' مم';sel.appendChild(o)})}
+function fillNps(sel){sel.innerHTML='';var ph=document.createElement('option');ph.value='';ph.textContent='— اختر المقاس —';sel.appendChild(ph);PIPES.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p.n+' بوصة — قطر خارجي '+fmt(p.od,1)+' مم';sel.appendChild(o)})}
 function curPipe(){return PIPES[parseInt($('ppNps').value,10)]}
-function updPipeOd(){var p=curPipe();$('ppOd').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم';fillPipeSch()}
+function updPipeOd(){if(!$('ppNps').value){$('ppOd').textContent='';$('ppSch').innerHTML='';return}var p=curPipe();$('ppOd').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم';fillPipeSch()}
 function fillPipeSch(){
 var p=curPipe(), sel=$('ppSch'); sel.innerHTML='';
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر الجدول —';sel.appendChild(ph);
 SCH_ORDER.forEach(function(k){if(p.s[k]!==undefined){var o=document.createElement('option');o.value=k;o.textContent=schName(k)+' — سمك '+fmt(p.s[k],2)+' مم';sel.appendChild(o)}});
 }
 $('ppMode').addEventListener('change',function(){
@@ -278,18 +303,20 @@ var m=$('ppMode').value;$('ppTWrap').style.display=m==='T2S'?'block':'none';$('p
 });
 $('ppNps').addEventListener('change',updPipeOd);
 function findSchedule(p,t){
-var exact=[];Object.keys(p.s).forEach(function(k){if(Math.abs(p.s[k]-t)<=0.06)exact.push(k)});
+var exact=[];Object.keys(p.s).forEach(function(k){var d=Math.round(Math.abs(p.s[k]-t)*100)/100;if(d<=0.06)exact.push(k)});
 if(exact.length)return{exact:exact};
 var arr=Object.keys(p.s).map(function(k){return{k:k,t:p.s[k]}}).sort(function(a,b){return a.t-b.t});
 var lo=null,hi=null;arr.forEach(function(e){if(e.t<t)lo=e;if(e.t>t&&!hi)hi=e});
 return{exact:[],lo:lo,hi:hi};
 }
 function calcPipe(){
+if(!$('ppNps').value)return need('ppR','اختر المقاس الاسمي');
 var p=curPipe(),m=$('ppMode').value;
 var t,schTxt,extra='';
 if(m==='T2S'){
 t=num('ppT');if(!(t>0))return need('ppR','أدخل سمك الجدار بالمم');
 if(t>=p.od/2)return need('ppR','السمك يجب أن يكون أقل من نصف القطر الخارجي');
+if(p.od-2*t<1)return need('ppR','السمك كبير جدًا — القطر الداخلي أقل من 1 مم');
 var f=findSchedule(p,t);
 if(f.exact.length){schTxt=f.exact.map(schName).join(' / ')}
 else{
@@ -300,16 +327,18 @@ schTxt='لا يطابق جدولًا قياسيًا — الأقرب: '+schName(
 extra='<br>السمك يقع بين '+lo+' و '+hi;
 }
 }else{
-var k=$('ppSch').value;t=p.s[k];schTxt=schName(k);
+var k=$('ppSch').value;if(!k)return need('ppR','اختر الجدول');t=p.s[k];schTxt=schName(k);
 }
 var id=p.od-2*t;
-setRes('ppR',fmt(t,2)+' <small>مم</small>','المقاس: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
+setRes('ppR',fmt(t,2)+'&nbsp;<small>مم</small>','المقاس: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
 }
 
 /* ===== Elbow ===== */
 function curElbow(){return PIPES[parseInt($('elNps').value,10)]}
 function fillElbowSch(){
+if(!$('elNps').value){$('elSch').innerHTML='';$('elOd').textContent='';return}
 var p=curElbow(), sel=$('elSch'); sel.innerHTML='';
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر الجدول —';sel.appendChild(ph);
 SCH_ORDER.forEach(function(k){if(p.s[k]!==undefined){var o=document.createElement('option');o.value=k;o.textContent=schName(k)+' — سمك '+fmt(p.s[k],2)+' مم';sel.appendChild(o)}});
 $('elOd').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم';
 }
@@ -318,11 +347,13 @@ var m=$('elMode').value;$('elTWrap').style.display=m==='T2S'?'block':'none';$('e
 });
 $('elNps').addEventListener('change',fillElbowSch);
 function calcElbow(){
+if(!$('elNps').value)return need('elR2','اختر المقاس الاسمي');
 var p=curElbow(),m=$('elMode').value;
 var t,schTxt,extra='';
 if(m==='T2S'){
 t=num('elT');if(!(t>0))return need('elR2','أدخل سمك الجدار بالمم');
 if(t>=p.od/2)return need('elR2','السمك يجب أن يكون أقل من نصف القطر الخارجي');
+if(p.od-2*t<1)return need('elR2','السمك كبير جدًا — القطر الداخلي أقل من 1 مم');
 var f=findSchedule(p,t);
 if(f.exact.length){schTxt=f.exact.map(schName).join(' / ')}
 else{
@@ -333,10 +364,10 @@ schTxt='لا يطابق جدولًا قياسيًا — الأقرب: '+schName(
 extra='<br>السمك يقع بين '+lo+' و '+hi;
 }
 }else{
-var k=$('elSch').value;t=p.s[k];schTxt=schName(k);
+var k=$('elSch').value;if(!k)return need('elR2','اختر الجدول');t=p.s[k];schTxt=schName(k);
 }
 var id=p.od-2*t;
-setRes('elR2',fmt(t,2)+' <small>مم</small>','الكوع: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
+setRes('elR2',fmt(t,2)+'&nbsp;<small>مم</small>','الكوع: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
 }
 
 /* ===== Reference tables ===== */
