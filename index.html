@@ -120,35 +120,32 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 
 <section class="card" id="tab-pipe">
 <h2>🛢️ المواسير — الوزن والجدول</h2>
-<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف الوزن والسمك.</p>
+<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف السمك.</p>
 <label>الوضع</label>
 <select id="ppMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك والوزن</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="ppNps"></select>
 <div class="sub" id="ppOd" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
 <div id="ppTWrap"><label>سمك الجدار t (مم)</label><input id="ppT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
 <div id="ppSWrap" style="display:none"><label>الجدول</label><select id="ppSch"></select></div>
-<label>الطول (متر)</label><input id="ppL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
-<label>العدد</label><input id="ppQ" type="number" min="1" step="1" value="1">
-<button class="calc" onclick="calcPipe()">احسب</button>
-<div class="result" id="ppR"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط «احسب»</div></div>
+<button class="calc" onclick="calcPipe()">اعرف السمك / الجدول</button>
+<div class="result" id="ppR"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط الزر</div></div>
 <button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
-<p class="note">القطر الخارجي والسماكات من ASME B36.10M. وزن المتر = (القطر الخارجي − السمك) × السمك × π × 7.85 ÷ 1000. عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
+<p class="note">القطر الخارجي والسماكات من ASME B36.10M. عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
 </section>
 
 <section class="card" id="tab-elbow">
-<h2>↩️ وزن الكيعان</h2>
-<p class="hint">اختر المقاس والجدول ونصف القطر والزاوية — الوزن من هندسة الكوع (ربع طارة) بدقة.</p>
+<h2>↩️ الكيعان — السمك من الجدول</h2>
+<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف السمك.</p>
+<label>الوضع</label>
+<select id="elMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="elNps"></select>
-<label>الجدول</label><select id="elSch"></select>
-<div class="sub" id="elInfo" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
-<label>نصف قطر الانحناء</label>
-<select id="elR"><option value="1.5">طويل LR — 1.5D</option><option value="1.0">قصير SR — 1.0D</option></select>
-<label>زاوية الكوع</label>
-<select id="elA"><option value="90">90°</option><option value="45">45°</option><option value="180">180° (راجع)</option></select>
-<label>العدد</label><input id="elQ" type="number" min="1" step="1" value="1">
-<button class="calc" onclick="calcElbow()">احسب الوزن</button>
-<div class="result" id="elR2"><div class="big">—</div><div class="sub">اختر المقاس والجدول ثم اضغط «احسب الوزن»</div></div>
-<p class="note">وزن الكوع = (π ÷ 2) × نصف قطر خط الوسط × مساحة المقطع × الكثافة. كوع 45° = نصف وزن كوع 90°، وكوع 180° = ضعف وزن كوع 90°، والقصير SR = ثلثي وزن الطويل LR لنفس المقاس والجدول.</p>
+<div class="sub" id="elOd" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+<div id="elTWrap"><label>سمك الجدار t (مم)</label><input id="elT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
+<div id="elSWrap" style="display:none"><label>الجدول</label><select id="elSch"></select></div>
+<button class="calc" onclick="calcElbow()">اعرف السمك / الجدول</button>
+<div class="result" id="elR2"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط الزر</div></div>
+<button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
+<p class="note">سمك الكوع هو نفس سمك الماسورة لنفس المقاس والجدول (ASME B36.10M). عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
 </section>
 
 </main>
@@ -202,7 +199,6 @@ var PIPES=[
 ];
 var SCH_ORDER=['10','20','30','STD','40','60','80','100','120','140','160','XS','XXS'];
 function schName(k){return k==='STD'?'STD':(k==='XS'?'XS':(k==='XXS'?'XXS':'جدول '+k))}
-function pipeWpm(od,t){return Math.PI*(od-t)*t*DENS/1000000}
 
 var BEAMS={
 IPE:{'80':6.00,'100':8.10,'120':10.40,'140':12.90,'160':15.80,'180':18.80,'200':22.40,'220':26.20,'240':30.70,'270':36.10,'300':42.20,'330':49.10,'360':57.10,'400':66.30,'450':77.60,'500':90.70,'550':106.0,'600':122.0},
@@ -295,8 +291,7 @@ var lo=null,hi=null;arr.forEach(function(e){if(e.t<t)lo=e;if(e.t>t&&!hi)hi=e});
 return{exact:[],lo:lo,hi:hi};
 }
 function calcPipe(){
-var p=curPipe(),L=num('ppL'),Q=num('ppQ')||1,m=$('ppMode').value;
-if(!(L>0))return need('ppR','أدخل الطول بالمتر');
+var p=curPipe(),m=$('ppMode').value;
 var t,schTxt,extra='';
 if(m==='T2S'){
 t=num('ppT');if(!(t>0))return need('ppR','أدخل سمك الجدار بالمم');
@@ -313,24 +308,41 @@ extra='<br>السمك يقع بين '+lo+' و '+hi;
 }else{
 var k=$('ppSch').value;t=p.s[k];schTxt=schName(k);
 }
-var wpm=pipeWpm(p.od,t), tot=wpm*L*Q, id=p.od-2*t;
-setRes('ppR',kgLine(tot),'المقاس: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(t,2)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>القطر الداخلي: '+fmt(id,2)+' مم • وزن المتر: '+fmt(wpm,3)+' كجم/م • وزن الماسورة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+var id=p.od-2*t;
+setRes('ppR',fmt(t,2)+' <small>مم</small>','المقاس: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
 }
 
 /* ===== Elbow ===== */
+function curElbow(){return PIPES[parseInt($('elNps').value,10)]}
 function fillElbowSch(){
-var p=PIPES[parseInt($('elNps').value,10)], sel=$('elSch'); sel.innerHTML='';
+var p=curElbow(), sel=$('elSch'); sel.innerHTML='';
 SCH_ORDER.forEach(function(k){if(p.s[k]!==undefined){var o=document.createElement('option');o.value=k;o.textContent=schName(k)+' — سمك '+fmt(p.s[k],2)+' مم';sel.appendChild(o)}});
-updElbowInfo();
+$('elOd').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم';
 }
-function updElbowInfo(){var p=PIPES[parseInt($('elNps').value,10)];$('elInfo').textContent='القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(p.s[$('elSch').value],2)+' مم';}
+$('elMode').addEventListener('change',function(){
+var m=$('elMode').value;$('elTWrap').style.display=m==='T2S'?'block':'none';$('elSWrap').style.display=m==='S2T'?'block':'none';
+});
 $('elNps').addEventListener('change',fillElbowSch);
-$('elSch').addEventListener('change',updElbowInfo);
 function calcElbow(){
-var p=PIPES[parseInt($('elNps').value,10)],k=$('elSch').value,t=p.s[k],Q=num('elQ')||1;
-var mult=parseFloat($('elR').value), ang=parseFloat($('elA').value);
-var R=mult*p.od, wpm=pipeWpm(p.od,t), arc=(ang/360)*2*Math.PI*R/1000, per=wpm*arc, tot=per*Q;
-setRes('elR2',kgLine(tot),'كوع '+p.n+' بوصة '+schName(k)+' • '+($('elR').value==='1.5'?'طويل LR':'قصير SR')+' • زاوية '+ang+'°<br>القطر الخارجي: '+fmt(p.od,1)+' مم • السمك: '+fmt(t,2)+' مم • نصف قطر خط الوسط: '+fmt(R,1)+' مم<br>وزن الكوع الواحد: '+fmt(per,3)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+var p=curElbow(),m=$('elMode').value;
+var t,schTxt,extra='';
+if(m==='T2S'){
+t=num('elT');if(!(t>0))return need('elR2','أدخل سمك الجدار بالمم');
+if(t>=p.od/2)return need('elR2','السمك يجب أن يكون أقل من نصف القطر الخارجي');
+var f=findSchedule(p,t);
+if(f.exact.length){schTxt=f.exact.map(schName).join(' / ')}
+else{
+var lo=f.lo?schName(f.lo.k)+' ('+fmt(f.lo.t,2)+' مم)':'—';
+var hi=f.hi?schName(f.hi.k)+' ('+fmt(f.hi.t,2)+' مم)':'—';
+var near=(!f.lo)?f.hi:(!f.hi)?f.lo:((t-f.lo.t)<=(f.hi.t-t)?f.lo:f.hi);
+schTxt='لا يطابق جدولًا قياسيًا — الأقرب: '+schName(near.k)+' ('+fmt(near.t,2)+' مم، فرق '+fmt(Math.abs(near.t-t),2)+' مم)';
+extra='<br>السمك يقع بين '+lo+' و '+hi;
+}
+}else{
+var k=$('elSch').value;t=p.s[k];schTxt=schName(k);
+}
+var id=p.od-2*t;
+setRes('elR2',fmt(t,2)+' <small>مم</small>','الكوع: '+p.n+' بوصة • القطر الخارجي: '+fmt(p.od,1)+' مم<br>الجدول: <b>'+schTxt+'</b>'+extra+'<br>سمك الجدار: '+fmt(t,2)+' مم • القطر الداخلي: '+fmt(id,2)+' مم');
 }
 
 /* ===== Reference tables ===== */
