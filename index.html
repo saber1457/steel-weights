@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حاسبة أوزان الحديد</title>
+<title>حاسبة أوزان الحديد / شركة الدلتا للسكر</title>
+<meta property="og:title" content="حاسبة أوزان الحديد / شركة الدلتا للسكر">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f2f4f7;color:#1c2733}
@@ -24,7 +25,6 @@ main{max-width:720px;margin:0 auto;padding:12px 10px 30px}
 section.card{background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:16px 14px;margin-bottom:12px;display:none}
 section.card.show{display:block}
 section.card h2{margin:0 0 4px;font-size:18px;color:#16324f}
-section.card .hint{margin:0 0 14px;font-size:12.5px;color:#5b6b7a}
 label{display:block;font-size:14px;font-weight:bold;margin:12px 0 4px}
 input,select{width:100%;padding:10px;border:1px solid #b9c6d2;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:#1c2733}
 .row{display:flex;gap:8px}
@@ -38,7 +38,6 @@ input,select{width:100%;padding:10px;border:1px solid #b9c6d2;border-radius:8px;
 .result.warn .big{color:#7a5b00}
 button.calc{width:100%;margin-top:14px;background:#16324f;color:#fff;border:0;border-radius:8px;padding:12px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit}
 button.ghost{width:100%;margin-top:8px;background:#eef2f6;color:#16324f;border:1px solid #c9d4de;border-radius:8px;padding:9px;font-size:14px;cursor:pointer;font-family:inherit}
-.note{margin-top:12px;font-size:12px;color:#5b6b7a;line-height:1.8}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:90;align-items:flex-start;justify-content:center;padding:20px 10px;overflow-y:auto}
 .overlay.show{display:flex}
 .sheet{background:#fff;border-radius:12px;max-width:680px;width:100%;padding:16px 14px}
@@ -54,7 +53,6 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <header>
 <div class="topbar"><div class="co"><b>شركة الدلتا للسكر</b></div><div class="ws">ورشة أعمال الصاج</div></div>
 <h1>⚖️ حاسبة أوزان الحديد</h1>
-<p>دقة عالية — كثافة الحديد 7850 كجم/م³ • جداول ASME B36.10M للمواسير • جداول EN للكمر والزوايا</p>
 <div class="bar"><a class="btn dash" href="https://saber1457.github.io/dashboard/">📊 لوحة المتابعة</a><span class="cr">إعداد وبرمجة م/صابر حميده</span></div>
 </header>
 <div class="tabs" id="tabs">
@@ -68,19 +66,16 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 
 <section class="card show" id="tab-plate">
 <h2>🔲 وزن لوح الصاج</h2>
-<p class="hint">أدخل الطول والعرض والسمك — الوزن = الطول × العرض × السمك × 7.85</p>
 <div class="row"><div><label>الطول</label><input id="plL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 2"></div><div class="unit"><label>الوحدة</label><select id="plLu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
 <div class="row"><div><label>العرض</label><input id="plW" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 1"></div><div class="unit"><label>الوحدة</label><select id="plWu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
 <label>السمك (مم)</label><input id="plT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
 <label>العدد</label><input id="plQ" type="number" min="1" step="1" value="1">
 <button class="calc" onclick="calcPlate()">احسب الوزن</button>
-<div class="result" id="plR"><div class="big">—</div><div class="sub">أدخل المقاسات ثم اضغط «احسب الوزن»</div></div>
-<p class="note">لوح 1م × 1م × 1مم = 7.85 كجم بالضبط. النتيجة بالكجم، وتظهر بالطن عند 1000 كجم فأكثر.</p>
+<div class="result" id="plR"><div class="big">—</div><div class="sub"></div></div>
 </section>
 
 <section class="card" id="tab-beam">
 <h2>🏗️ وزن الكمر الحديد</h2>
-<p class="hint">اختر نوع الكمر والمقاس من الجدول القياسي، أو «مقاس خاص» وأدخل الأبعاد.</p>
 <label>نوع الكمر</label>
 <select id="bmType"><option value="IPE">IPE (كمر I أوروبي)</option><option value="UPN">UPN (كمر مجرى / قناة)</option><option value="IPN">IPN (كمر I قديم)</option><option value="HEA">HEA (كمر عريض خفيف)</option><option value="HEB">HEB (كمر عريض ثقيل)</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
 <div id="bmStd">
@@ -96,14 +91,12 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <label>الطول (متر)</label><input id="bmL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
 <label>العدد</label><input id="bmQ" type="number" min="1" step="1" value="1">
 <button class="calc" onclick="calcBeam()">احسب الوزن</button>
-<div class="result" id="bmR"><div class="big">—</div><div class="sub">اختر المقاس والطول ثم اضغط «احسب الوزن»</div></div>
+<div class="result" id="bmR"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetBeam')">📋 جدول الكمر (الأوزان القياسية)</button>
-<p class="note">أوزان المقاسات القياسية من جداول EN 10034 / EN 10279 / DIN 1025. المقاس الخاص يُحسب من مساحة المقطع (فلانشتان + وِب) بدون فيليهات، أي أقل بنحو 1–3% من الوزن الفعلي.</p>
 </section>
 
 <section class="card" id="tab-angle">
 <h2>📐 وزن زاوية الحديد</h2>
-<p class="hint">اختر الزاوية من الجدول القياسي (الوزن من الجدول بالضبط)، أو «مقاس خاص» وأدخل الأضلاع والسمك.</p>
 <label>نوع الزاوية</label>
 <select id="anKind"><option value="EQ">متساوية الأضلاع</option><option value="UNEQ">غير متساوية الأضلاع</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
 <div id="anStd">
@@ -118,14 +111,12 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <label>الطول (متر)</label><input id="anL" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
 <label>العدد</label><input id="anQ" type="number" min="1" step="1" value="1">
 <button class="calc" onclick="calcAngle()">احسب الوزن</button>
-<div class="result" id="anR"><div class="big">—</div><div class="sub">اختر المقاس والطول ثم اضغط «احسب الوزن»</div></div>
+<div class="result" id="anR"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetAngle')">📋 جدول الزوايا (الأوزان القياسية)</button>
-<p class="note">أوزان المقاسات القياسية من جداول EN 10056 (تشمل الفيليهات). المقاس الخاص يُحسب بالمعادلة النظرية (a + b − t) × t × 0.00785، أي أقل بنحو 1–2% من الوزن الفعلي.</p>
 </section>
 
 <section class="card" id="tab-pipe">
 <h2>🛢️ المواسير — السمك والجدول</h2>
-<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف السمك.</p>
 <label>الوضع</label>
 <select id="ppMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="ppNps"></select>
@@ -133,14 +124,12 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <div id="ppTWrap"><label>سمك الجدار t (مم)</label><input id="ppT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
 <div id="ppSWrap" style="display:none"><label>الجدول</label><select id="ppSch"></select></div>
 <button class="calc" onclick="calcPipe()">اعرف السمك / الجدول</button>
-<div class="result" id="ppR"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط الزر</div></div>
+<div class="result" id="ppR"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
-<p class="note">القطر الخارجي والسماكات من ASME B36.10M. عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
 </section>
 
 <section class="card" id="tab-elbow">
 <h2>↩️ الكيعان — السمك من الجدول</h2>
-<p class="hint">وضعان: من السمك اعرف الجدول، أو من الجدول اعرف السمك.</p>
 <label>الوضع</label>
 <select id="elMode"><option value="T2S">من السمك ← اعرف الجدول</option><option value="S2T">من الجدول ← اعرف السمك</option></select>
 <label>المقاس الاسمي NPS (بوصة)</label><select id="elNps"></select>
@@ -148,18 +137,17 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <div id="elTWrap"><label>سمك الجدار t (مم)</label><input id="elT" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 3.91"></div>
 <div id="elSWrap" style="display:none"><label>الجدول</label><select id="elSch"></select></div>
 <button class="calc" onclick="calcElbow()">اعرف السمك / الجدول</button>
-<div class="result" id="elR2"><div class="big">—</div><div class="sub">أدخل البيانات ثم اضغط الزر</div></div>
+<div class="result" id="elR2"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
-<p class="note">سمك الكوع هو نفس سمك الماسورة لنفس المقاس والجدول (ASME B36.10M). عند إدخال سمك لا يطابق جدولًا قياسيًا يظهر أقرب جدولين والفرق بالمم.</p>
 </section>
 
 </main>
 
-<div class="overlay" id="sheetPipe"><div class="sheet"><button class="close" onclick="closeSheet('sheetPipe')">✕ إغلاق</button><h3>📋 جدول المواسير — ASME B36.10M</h3><div style="overflow-x:auto"><table id="tblPipe"></table></div><p class="note">الأقطار الخارجية بالمم والسماكات بالمم. STD يساوي جدول 40 حتى 10 بوصة، و XS يساوي جدول 80 حتى 10 بوصة.</p></div></div>
-<div class="overlay" id="sheetBeam"><div class="sheet"><button class="close" onclick="closeSheet('sheetBeam')">✕ إغلاق</button><h3>📋 جدول الكمر — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblBeam"></table></div><p class="note">الأوزان من جداول EN 10034 / EN 10279 / DIN 1025.</p></div></div>
-<div class="overlay" id="sheetAngle"><div class="sheet"><button class="close" onclick="closeSheet('sheetAngle')">✕ إغلاق</button><h3>📋 جدول الزوايا — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblAngle"></table></div><p class="note">الأوزان من جداول EN 10056. الزاوية غير المتساوية تُكتب الضلع الكبير × الضلع الصغير × السمك.</p></div></div>
+<div class="overlay" id="sheetPipe"><div class="sheet"><button class="close" onclick="closeSheet('sheetPipe')">✕ إغلاق</button><h3>📋 جدول المواسير — ASME B36.10M</h3><div style="overflow-x:auto"><table id="tblPipe"></table></div></div></div>
+<div class="overlay" id="sheetBeam"><div class="sheet"><button class="close" onclick="closeSheet('sheetBeam')">✕ إغلاق</button><h3>📋 جدول الكمر — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblBeam"></table></div></div></div>
+<div class="overlay" id="sheetAngle"><div class="sheet"><button class="close" onclick="closeSheet('sheetAngle')">✕ إغلاق</button><h3>📋 جدول الزوايا — الوزن (كجم/م)</h3><div style="overflow-x:auto"><table id="tblAngle"></table></div></div></div>
 
-<footer>كثافة الحديد 7850 كجم/م³ • القيم القياسية من ASME B36.10M و EN 10034 / EN 10279 / EN 10056 / DIN 1025<br>برمجة / صابر حميده</footer>
+<footer>برمجة / صابر حميده</footer>
 
 <script>
 function $(id){return document.getElementById(id)}
