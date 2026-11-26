@@ -12,10 +12,11 @@ header{background:#16324f;color:#fff;padding:16px 14px 12px;text-align:center}
 header .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
 header .co{text-align:right}header .co b{display:block;font-size:19px}
 header .ws{font-size:17px;font-weight:700;padding-top:3px}
-header .bar .cr{font-size:15px;font-weight:700;align-self:center}
 header h1{margin:0;font-size:22px}
 header p{margin:6px 0 0;font-size:13px;color:#c8d6e5}
-header .bar{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+header .bar{margin-top:10px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header .bar .sp{flex:1}
+header .bar .cr{flex:1;font-size:15px;font-weight:700;text-align:left}
 a.btn{display:inline-block;text-decoration:none;background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit}
 a.btn.dash{background:#fff;color:#16324f}
 .tabs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#fff;border-bottom:1px solid #d5dce3;position:sticky;top:0;z-index:20}
@@ -53,7 +54,7 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <header>
 <div class="topbar"><div class="co"><b>شركة الدلتا للسكر</b></div><div class="ws">ورشة أعمال الصاج</div></div>
 <h1>⚖️ حاسبة أوزان الحديد</h1>
-<div class="bar"><a class="btn dash" href="https://saber1457.github.io/dashboard/">📊 لوحة المتابعة</a><span class="cr">إعداد وبرمجة م/صابر حميده</span></div>
+<div class="bar"><span class="sp"></span><a class="btn dash" href="https://saber1457.github.io/dashboard/">📊 لوحة المتابعة</a><span class="cr">إعداد وبرمجة م/صابر حميده</span></div>
 </header>
 <div class="tabs" id="tabs">
 <button data-tab="plate" class="active">🔲 لوح صاج</button>
