@@ -72,6 +72,7 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <button data-tab="angle">📐 زاوية حديد</button>
 <button data-tab="pipe">🛢️ مواسير</button>
 <button data-tab="elbow">↩️ كيعان</button>
+<button data-tab="count">🔢 العدد من الوزن</button>
 </div>
 <main>
 
@@ -150,6 +151,49 @@ footer{text-align:center;font-size:12px;color:#7a8a99;padding:18px 10px 26px;lin
 <button class="calc" onclick="calcElbow()">اعرف السمك / الجدول</button>
 <div class="result" id="elR2"><div class="big">—</div><div class="sub"></div></div>
 <button class="ghost" onclick="openSheet('sheetPipe')">📋 جدول المواسير (الأقطار والسماكات)</button>
+</section>
+
+<section class="card" id="tab-count">
+<h2>🔢 العدد من الوزن</h2>
+<div class="row"><div><label>الوزن الكلي</label><input id="ctW" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 1000"></div><div class="unit"><label>الوحدة</label><select id="ctWu"><option value="kg">كجم</option><option value="t">طن</option></select></div></div>
+<label>نوع الصنف</label>
+<select id="ctKind"><option value="">— اختر نوع الصنف —</option><option value="plate">🔲 لوح صاج</option><option value="beam">🏗️ كمر حديد</option><option value="angle">📐 زاوية حديد</option></select>
+<div id="ctPlate" style="display:none">
+<div class="row"><div><label>طول اللوح</label><input id="ctPL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 2"></div><div class="unit"><label>الوحدة</label><select id="ctPLu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<div class="row"><div><label>عرض اللوح</label><input id="ctPW" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 1"></div><div class="unit"><label>الوحدة</label><select id="ctPWu"><option value="m">متر</option><option value="mm">مم</option></select></div></div>
+<label>السمك (مم)</label><input id="ctPT" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 5">
+</div>
+<div id="ctBeam" style="display:none">
+<label>نوع الكمر</label>
+<select id="ctBmType"><option value="IPE">IPE (كمر I أوروبي)</option><option value="UPN">UPN (كمر مجرى / قناة)</option><option value="IPN">IPN (كمر I قديم)</option><option value="HEA">HEA (كمر عريض خفيف)</option><option value="HEB">HEB (كمر عريض ثقيل)</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
+<div id="ctBmStd">
+<label>المقاس</label><select id="ctBmSize"></select>
+<div class="sub" id="ctBmPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+</div>
+<div id="ctBmCus" style="display:none">
+<label>الارتفاع الكلي h (مم)</label><input id="ctBmH" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>عرض الفلانشة bf (مم)</label><input id="ctBmBf" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>سمك الفلانشة tf (مم)</label><input id="ctBmTf" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>سمك الوِب tw (مم)</label><input id="ctBmTw" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+</div>
+<label>طول الكمرة (متر)</label><input id="ctBmL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+</div>
+<div id="ctAngle" style="display:none">
+<label>نوع الزاوية</label>
+<select id="ctAnKind"><option value="EQ">متساوية الأضلاع</option><option value="UNEQ">غير متساوية الأضلاع</option><option value="CUSTOM">مقاس خاص (بالأبعاد)</option></select>
+<div id="ctAnStd">
+<label>المقاس (مم)</label><select id="ctAnSize"></select>
+<div class="sub" id="ctAnPerM" style="margin-top:6px;font-size:14px;color:#2c4630"></div>
+</div>
+<div id="ctAnCus" style="display:none">
+<label>الضلع الأول a (مم)</label><input id="ctAnA" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>الضلع الثاني b (مم)</label><input id="ctAnB" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+<label>السمك t (مم)</label><input id="ctAnT" type="text" dir="ltr" min="0" step="any" inputmode="decimal">
+</div>
+<label>طول الزاوية (متر)</label><input id="ctAnL" type="text" dir="ltr" min="0" step="any" inputmode="decimal" placeholder="مثال: 6">
+</div>
+<button class="calc" onclick="calcCount()">احسب العدد</button>
+<div class="result" id="ctR"><div class="big">—</div><div class="sub"></div></div>
 </section>
 
 </main>
@@ -318,6 +362,93 @@ wpm=(a+b-t)*t*DENS/1000000; label='مقاس خاص '+a+'×'+b+'×'+t+' — مع�
 }else{if(!$('anSize').value)return need('anR','اختر المقاس');var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;wpm=tbl[$('anSize').value];label='زاوية '+$('anSize').value+' مم';}
 var tot=wpm*L*Q;
 setRes('anR',kgLine(tot),label+' • وزن المتر: '+fmt(wpm,3)+' كجم/م<br>وزن القطعة الواحدة ('+fmt(L,2)+' م): '+fmt(wpm*L,2)+' كجم'+(Q>1?' • العدد: '+Q+' • الإجمالي: '+fmt(tot,2)+' كجم':''));
+}
+
+/* ===== Count from total weight ===== */
+function ctShowKind(){
+var k=$('ctKind').value;
+$('ctPlate').style.display=k==='plate'?'block':'none';
+$('ctBeam').style.display=k==='beam'?'block':'none';
+$('ctAngle').style.display=k==='angle'?'block':'none';
+}
+$('ctKind').addEventListener('change',ctShowKind);
+function fillCtBeamSizes(){
+var t=$('ctBmType').value, sel=$('ctBmSize'); sel.innerHTML='';
+if(t==='CUSTOM'){$('ctBmStd').style.display='none';$('ctBmCus').style.display='block';return}
+$('ctBmStd').style.display='block';$('ctBmCus').style.display='none';
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر المقاس —';sel.appendChild(ph);
+Object.keys(BEAMS[t]).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=t+' '+k+' — '+fmt(BEAMS[t][k],2)+' كجم/م';sel.appendChild(o)});
+updCtBeamPerM();
+}
+function updCtBeamPerM(){var t=$('ctBmType').value;if(t==='CUSTOM'||!$('ctBmSize').value){$('ctBmPerM').textContent='';return}$('ctBmPerM').textContent='وزن المتر: '+fmt(BEAMS[t][$('ctBmSize').value],2)+' كجم/م (من الجدول القياسي)';}
+$('ctBmType').addEventListener('change',fillCtBeamSizes);
+$('ctBmSize').addEventListener('change',updCtBeamPerM);
+function fillCtAngleSizes(){
+var k=$('ctAnKind').value, sel=$('ctAnSize'); sel.innerHTML='';
+if(k==='CUSTOM'){$('ctAnStd').style.display='none';$('ctAnCus').style.display='block';return}
+$('ctAnStd').style.display='block';$('ctAnCus').style.display='none';
+var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;
+var ph=document.createElement('option');ph.value='';ph.textContent='— اختر المقاس —';sel.appendChild(ph);
+Object.keys(tbl).forEach(function(key){var o=document.createElement('option');o.value=key;o.textContent=key+' — '+fmt(tbl[key],2)+' كجم/م';sel.appendChild(o)});
+updCtAnglePerM();
+}
+function updCtAnglePerM(){var k=$('ctAnKind').value;if(k==='CUSTOM'||!$('ctAnSize').value){$('ctAnPerM').textContent='';return}var tbl=k==='EQ'?ANG_EQ:ANG_UNEQ;$('ctAnPerM').textContent='وزن المتر: '+fmt(tbl[$('ctAnSize').value],2)+' كجم/م (من الجدول القياسي)';}
+$('ctAnKind').addEventListener('change',fillCtAngleSizes);
+$('ctAnSize').addEventListener('change',updCtAnglePerM);
+function ctPieceWeight(){
+var k=$('ctKind').value;
+if(k==='plate'){
+var L=num('ctPL'),W=num('ctPW'),T=num('ctPT');
+if(!(L>0)||!(W>0)||!(T>0)){need('ctR','أدخل طول اللوح وعرضه وسمكه بأرقام أكبر من صفر');return null}
+if($('ctPLu').value==='mm')L/=1000; if($('ctPWu').value==='mm')W/=1000;
+if(L>100||W>100){need('ctR','الطول والعرض بحد أقصى 100 متر');return null}
+if(T>100){need('ctR','السمك بحد أقصى 100 مم');return null}
+return{per:L*W*T*DENS/1000,label:'لوح '+fmt(L,2)+'×'+fmt(W,2)+' م × '+fmt(T,1)+' مم'};
+}
+if(k==='beam'){
+var L=num('ctBmL'),t=$('ctBmType').value;
+if(!(L>0)){need('ctR','أدخل طول الكمرة بالمتر');return null}
+if(L>100){need('ctR','الطول بحد أقصى 100 متر');return null}
+var wpm,label;
+if(t==='CUSTOM'){
+var h=num('ctBmH'),bf=num('ctBmBf'),tf=num('ctBmTf'),tw=num('ctBmTw');
+if(!(h>0)||!(bf>0)||!(tf>0)||!(tw>0)){need('ctR','أدخل أبعاد المقاس الخاص كلها (h و bf و tf و tw)');return null}
+if(h>1000||bf>1000||tf>100||tw>100){need('ctR','الأبعاد كبيرة جدًا — الحد الأقصى: الارتفاع والعرض 1000 مم، والسمك 100 مم');return null}
+if(2*tf>=h){need('ctR','سمك الفلانشة كبير بالنسبة للارتفاع — راجع الأبعاد');return null}
+if(tw>=bf){need('ctR','سمك الوِب كبير بالنسبة لعرض الفلانشة — راجع الأبعاد');return null}
+var area=2*bf*tf+(h-2*tf)*tw; wpm=area*DENS/1000000;
+label='كمرة مقاس خاص '+h+'×'+bf+' — طول '+fmt(L,2)+' م';
+}else{if(!$('ctBmSize').value){need('ctR','اختر المقاس');return null}wpm=BEAMS[t][$('ctBmSize').value];label='كمرة '+t+' '+$('ctBmSize').value+' — طول '+fmt(L,2)+' م';}
+return{per:wpm*L,label:label};
+}
+if(k==='angle'){
+var L=num('ctAnL'),kd=$('ctAnKind').value;
+if(!(L>0)){need('ctR','أدخل طول الزاوية بالمتر');return null}
+if(L>100){need('ctR','الطول بحد أقصى 100 متر');return null}
+var wpm,label;
+if(kd==='CUSTOM'){
+var a=num('ctAnA'),b=num('ctAnB'),tt=num('ctAnT');
+if(!(a>0)||!(b>0)||!(tt>0)){need('ctR','أدخل الضلعين والسمك');return null}
+if(a>1000||b>1000||tt>100){need('ctR','الأبعاد كبيرة جدًا — الحد الأقصى: الضلع 1000 مم، والسمك 100 مم');return null}
+if(tt>=Math.min(a,b)/2){need('ctR','السمك كبير جدًا بالنسبة للضلع — راجع الأبعاد');return null}
+wpm=(a+b-tt)*tt*DENS/1000000; label='زاوية مقاس خاص '+a+'×'+b+'×'+tt+' — طول '+fmt(L,2)+' م';
+}else{if(!$('ctAnSize').value){need('ctR','اختر المقاس');return null}var tbl=kd==='EQ'?ANG_EQ:ANG_UNEQ;wpm=tbl[$('ctAnSize').value];label='زاوية '+$('ctAnSize').value+' مم — طول '+fmt(L,2)+' م';}
+return{per:wpm*L,label:label};
+}
+need('ctR','اختر نوع الصنف أولًا');
+return null;
+}
+function calcCount(){
+var W=num('ctW');
+if(!(W>0))return need('ctR','أدخل الوزن الكلي بأرقام أكبر من صفر');
+var total=W*($('ctWu').value==='t'?1000:1);
+if(total>1000000)return need('ctR','الوزن بحد أقصى 1000 طن (1,000,000 كجم)');
+var pw=ctPieceWeight();
+if(!pw)return;
+var per=pw.per, exact=total/per, whole=Math.floor(exact), used=whole*per, rem=total-used;
+if(whole>1000000)return need('ctR','العدد كبير جدًا — قلّل الوزن أو كبّر المقاس');
+if(whole<1)return need('ctR','الوزن لا يكفي لقطعة واحدة — وزن القطعة: '+fmt(per,2)+' كجم');
+setRes('ctR',fmt(whole,0)+'&nbsp;<small>قطعة</small>',pw.label+'<br>وزن القطعة الواحدة: '+fmt(per,2)+' كجم • العدد الدقيق: '+fmt(exact,2)+'<br>الوزن المستخدم: '+fmt(used,2)+' كجم • المتبقي: '+fmt(rem,2)+' كجم');
 }
 
 /* ===== Pipe ===== */
@@ -503,7 +634,7 @@ async function changePin(){
 }
 
 /* ===== Init ===== */
-fillBeamSizes();fillAngleSizes();fillNps($('ppNps'));fillNps($('elNps'));updPipeOd();fillElbowSch();initGate();
+fillBeamSizes();fillAngleSizes();fillCtBeamSizes();fillCtAngleSizes();fillNps($('ppNps'));fillNps($('elNps'));updPipeOd();fillElbowSch();initGate();
 </script>
 </body>
 </html>
