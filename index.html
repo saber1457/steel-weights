@@ -288,7 +288,7 @@ var PIPES=[
 {n:'20',od:508.0,s:{'10':5.54,'20':6.35,'30':9.53,'STD':9.53,'40':15.09,'XS':12.70,'60':20.62,'80':26.19,'100':32.54,'120':38.10,'140':44.45,'160':50.01}},
 {n:'24',od:609.6,s:{'10':6.35,'20':6.35,'30':9.53,'STD':9.53,'40':17.48,'XS':12.70,'60':24.61,'80':30.96,'100':38.89,'120':46.02,'140':52.32,'160':59.54}}
 ];
-var SCH_ORDER=['10','20','30','STD','40','60','80','100','120','140','160','XS','XXS'];
+var SCH_ORDER=['10','20','30','40','60','80'];
 function schName(k){return k==='STD'?'STD':(k==='XS'?'XS':(k==='XXS'?'XXS':'جدول '+k))}
 
 var BEAMS={
@@ -478,9 +478,10 @@ var m=$('ppMode').value;$('ppTWrap').style.display=m==='T2S'?'block':'none';$('p
 });
 $('ppNps').addEventListener('change',updPipeOd);
 function findSchedule(p,t){
-var exact=[];Object.keys(p.s).forEach(function(k){var d=Math.round(Math.abs(p.s[k]-t)*100)/100;if(d<=0.06)exact.push(k)});
+var keys=SCH_ORDER.filter(function(k){return p.s[k]!==undefined});
+var exact=[];keys.forEach(function(k){var d=Math.round(Math.abs(p.s[k]-t)*100)/100;if(d<=0.06)exact.push(k)});
 if(exact.length)return{exact:exact};
-var arr=Object.keys(p.s).map(function(k){return{k:k,t:p.s[k]}}).sort(function(a,b){return a.t-b.t});
+var arr=keys.map(function(k){return{k:k,t:p.s[k]}}).sort(function(a,b){return a.t-b.t});
 var lo=null,hi=null;arr.forEach(function(e){if(e.t<t)lo=e;if(e.t>t&&!hi)hi=e});
 return{exact:[],lo:lo,hi:hi};
 }
